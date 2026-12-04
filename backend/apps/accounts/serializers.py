@@ -46,13 +46,14 @@ class RegisterSerializer(serializers.ModelSerializer):
     degree = serializers.CharField(required=False, allow_blank=True, default='')
     branch = serializers.CharField(required=False, allow_blank=True, default='')
     graduation_year = serializers.IntegerField(required=False, allow_null=True)
-    role = serializers.ChoiceField(choices=User.ROLE_CHOICES, default='STUDENT')
 
     class Meta:
         model = User
+        # `role` is deliberately not accepted: public sign-up must never be able
+        # to choose its own privilege level. Admins are created by seed/staff only.
         fields = [
             'email', 'username', 'first_name', 'last_name', 'password',
-            'role', 'phone', 'college', 'degree', 'branch', 'graduation_year'
+            'phone', 'college', 'degree', 'branch', 'graduation_year'
         ]
 
     def validate(self, attrs):
@@ -66,7 +67,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         branch = validated_data.pop('branch', '')
         graduation_year = validated_data.pop('graduation_year', None)
         password = validated_data.pop('password')
-        role = validated_data.get('role', 'STUDENT')
+        role = 'STUDENT'
         username = validated_data.get('username') or validated_data['email']
 
         user = User.objects.create_user(

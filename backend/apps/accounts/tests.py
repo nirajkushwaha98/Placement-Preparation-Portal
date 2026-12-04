@@ -57,6 +57,19 @@ class AccountsAPITest(TestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertTrue(User.objects.filter(email='newstudent@placement.com').exists())
 
+    def test_registration_cannot_self_assign_admin_role(self):
+        response = self.client.post('/api/auth/register/', {
+            'email': 'sneaky@placement.com',
+            'username': 'sneaky',
+            'password': 'Password@123',
+            'first_name': 'Sneaky',
+            'last_name': 'User',
+            'role': 'ADMIN',
+        })
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        created = User.objects.get(email='sneaky@placement.com')
+        self.assertEqual(created.role, 'STUDENT')
+
     def test_student_cannot_access_admin_endpoint(self):
         self.client.force_authenticate(user=self.student)
         response = self.client.get('/api/admin/students/')
