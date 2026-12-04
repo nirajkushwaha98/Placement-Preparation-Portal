@@ -10,6 +10,31 @@ const api = axios.create({
   },
 });
 
+// Failed saves and deletes must never go unnoticed. Endpoints that already show
+// their own error (sign in, code runner, resume upload) are left out.
+const SELF_HANDLED = /\/auth\/|\/run\/|\/submit|\/generate-practice\/|\/resume\//;
+
+const notifyWriteFailure = (error) => {
+  const method = (error.config?.method || '').toLowerCase();
+  const url = error.config?.url || '';
+  if (!['post', 'put', 'patch', 'delete'].includes(method)) return;
+  if (SELF_HANDLED.test(url) || error.response?.status === 401) return;
+
+  const data = error.response?.data;
+  let message = 'The request failed. Please try again.';
+  if (!error.response || error.response.status >= 502) {
+    message = 'Cannot reach the server. Check your connection and try again.';
+  } else if (typeof data === 'string' && data.trim() && data.length < 200) {
+    message = data;
+  } else if (data?.detail || data?.error) {
+    message = data.detail || data.error;
+  } else if (data && typeof data === 'object') {
+    const [field, value] = Object.entries(data)[0] || [];
+    if (field) message = `${field}: ${Array.isArray(value) ? value[0] : value}`;
+  }
+  window.dispatchEvent(new CustomEvent('api-error', { detail: { message } }));
+};
+
 // Request interceptor to attach JWT token
 api.interceptors.request.use(
   (config) => {
@@ -47,6 +72,11 @@ api.interceptors.response.use(
           localStorage.removeItem('access_token');
           localStorage.removeItem('refresh_token');
           localStorage.removeItem('user');
+          try {
+            sessionStorage.setItem('session_expired', '1');
+          } catch {
+            /* storage unavailable */
+          }
           window.location.href = '/login';
           return Promise.reject(refreshError);
         }
@@ -57,6 +87,7 @@ api.interceptors.response.use(
       }
     }
 
+    notifyWriteFailure(error);
     return Promise.reject(error);
   }
 );

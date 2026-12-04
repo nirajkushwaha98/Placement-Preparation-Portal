@@ -19,16 +19,16 @@ const iconMap = {
 
 const COMPANIES = [
   { id: 'ALL', name: 'All Companies' },
-  { id: 'TCS', name: 'TCS NQT', icon: '🏢' },
-  { id: 'INFOSYS', name: 'Infosys', icon: '🏢' },
-  { id: 'WIPRO', name: 'Wipro NLTH', icon: '🏢' },
-  { id: 'ACCENTURE', name: 'Accenture', icon: '🏢' },
-  { id: 'COGNIZANT', name: 'Cognizant', icon: '🏢' },
-  { id: 'AMAZON', name: 'Amazon OA', icon: '🏢' },
-  { id: 'CAPGEMINI', name: 'Capgemini', icon: '🏢' },
-  { id: 'DELOITTE', name: 'Deloitte', icon: '🏢' },
-  { id: 'GOOGLE', name: 'Google', icon: '🏢' },
-  { id: 'MICROSOFT', name: 'Microsoft', icon: '🏢' },
+  { id: 'TCS', name: 'TCS NQT' },
+  { id: 'INFOSYS', name: 'Infosys' },
+  { id: 'WIPRO', name: 'Wipro NLTH' },
+  { id: 'ACCENTURE', name: 'Accenture' },
+  { id: 'COGNIZANT', name: 'Cognizant' },
+  { id: 'AMAZON', name: 'Amazon OA' },
+  { id: 'CAPGEMINI', name: 'Capgemini' },
+  { id: 'DELOITTE', name: 'Deloitte' },
+  { id: 'GOOGLE', name: 'Google' },
+  { id: 'MICROSOFT', name: 'Microsoft' },
 ];
 
 const getCompanyTag = (title = '', description = '') => {

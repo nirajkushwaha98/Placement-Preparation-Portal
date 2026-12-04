@@ -3,6 +3,7 @@ import { adminService } from '../../api/services';
 import Badge from '../../components/Badge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
+import ErrorNotice from '../../components/ErrorNotice';
 import Modal from '../../components/Modal';
 import {
   Users, Search, Filter, Trash2, Eye,
@@ -12,6 +13,7 @@ import {
 const AdminStudents = () => {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState('');
   const [branchFilter, setBranchFilter] = useState('');
   const [gradYearFilter, setGradYearFilter] = useState('');
@@ -34,8 +36,10 @@ const AdminStudents = () => {
 
       const res = await adminService.getReports(params);
       setStudents(res.data.results || res.data);
+      setLoadError(false);
     } catch (err) {
       console.error('Error fetching students:', err);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -72,6 +76,10 @@ const AdminStudents = () => {
           Review enrolled student accounts, inspect individual readiness scores, and filter by branch or graduation year.
         </p>
       </div>
+
+      {loadError && (
+        <ErrorNotice title="Could not load students" onRetry={fetchStudents} />
+      )}
 
       {/* Filter Bar */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">

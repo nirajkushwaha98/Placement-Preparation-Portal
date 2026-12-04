@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
+import ToastHost from './ToastHost';
 
 const Layout = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -18,6 +19,7 @@ const Layout = () => {
           <Outlet />
         </main>
       </div>
+      <ToastHost />
     </div>
   );
 };

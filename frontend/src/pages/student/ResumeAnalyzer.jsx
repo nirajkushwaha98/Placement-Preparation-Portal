@@ -34,6 +34,7 @@ const ResumeAnalyzer = () => {
       }
     } catch (err) {
       console.error('Error fetching resume history:', err);
+      setError('Could not load your resume history. Refresh the page to try again.');
     } finally {
       setLoading(false);
     }
@@ -90,6 +91,7 @@ const ResumeAnalyzer = () => {
       fetchHistory();
     } catch (err) {
       console.error('Error deleting resume:', err);
+      setError('Could not delete this resume. Please try again.');
     }
   };
 
@@ -102,7 +104,7 @@ const ResumeAnalyzer = () => {
         <div>
           <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
             <FileText className="h-6 w-6 text-emerald-400" />
-            AI-Powered Resume & ATS Analyzer
+            Resume and ATS Analyzer
           </h1>
         </div>
       </div>

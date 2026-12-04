@@ -3,6 +3,7 @@ import { adminService } from '../../api/services';
 import Badge from '../../components/Badge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
+import ErrorNotice from '../../components/ErrorNotice';
 import {
   FileSpreadsheet, Download, Search, Filter,
   TrendingUp, Award, Users, CheckCircle, RefreshCw
@@ -11,6 +12,7 @@ import {
 const AdminReports = () => {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState('');
   const [branch, setBranch] = useState('');
   const [gradYear, setGradYear] = useState('');
@@ -31,8 +33,10 @@ const AdminReports = () => {
 
       const res = await adminService.getReports(params);
       setStudents(res.data.results || res.data);
+      setLoadError(false);
     } catch (err) {
       console.error('Error fetching reports:', err);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -65,6 +69,10 @@ const AdminReports = () => {
           <span>Export All Data to CSV</span>
         </button>
       </div>
+
+      {loadError && (
+        <ErrorNotice title="Could not load reports" onRetry={fetchReports} />
+      )}
 
       {/* Filter Ribbon */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

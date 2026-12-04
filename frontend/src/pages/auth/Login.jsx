@@ -20,6 +20,15 @@ const Login = () => {
     }
     if (location.state?.successMsg) {
       setSuccessMsg(location.state.successMsg);
+    } else {
+      try {
+        if (sessionStorage.getItem('session_expired')) {
+          sessionStorage.removeItem('session_expired');
+          setSuccessMsg('Your session expired. Please sign in again.');
+        }
+      } catch {
+        /* storage unavailable */
+      }
     }
   }, [location.state]);
 
@@ -33,7 +42,8 @@ const Login = () => {
       if (user.role === 'ADMIN' || user.is_staff || user.is_superuser) {
         navigate('/admin/dashboard');
       } else {
-        navigate('/dashboard');
+        const from = location.state?.from?.pathname;
+        navigate(from && from !== '/login' ? from : '/dashboard');
       }
     } catch (err) {
       let errorMsg =
@@ -44,7 +54,7 @@ const Login = () => {
         'Invalid email or password. Please check your credentials.';
 
       if (err.response?.status === 502 || err.code === 'ERR_NETWORK') {
-        errorMsg = `Server unreachable: ${err.message}. Make sure the backend server is running on port 8000.`;
+        errorMsg = 'Cannot reach the server right now. Check your connection and try again in a moment.';
       }
 
       setError(errorMsg);
@@ -69,7 +79,7 @@ const Login = () => {
             Placement Preparation Portal
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Empowering students with AI-driven placement readiness
+            Aptitude, coding, resume and interview practice in one place
           </p>
         </div>
 
@@ -83,7 +93,7 @@ const Login = () => {
           )}
 
           {error && (
-            <div className="mb-4 flex items-center gap-2 rounded-xl bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-400">
+            <div role="alert" className="mb-4 flex items-center gap-2 rounded-xl bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-400">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -91,12 +101,14 @@ const Login = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label htmlFor="login-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+                <Mail aria-hidden="true" className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
                 <input
+                  id="login-email"
+                  autoComplete="email"
                   type="email"
                   required
                   value={email}
@@ -108,12 +120,14 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label htmlFor="login-password" className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+                <Lock aria-hidden="true" className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
                 <input
+                  id="login-password"
+                  autoComplete="current-password"
                   type="password"
                   required
                   value={password}

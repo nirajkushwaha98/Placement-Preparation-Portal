@@ -107,16 +107,16 @@ const Coding = () => {
   const [selectedTopic, setSelectedTopic] = useState('ALL');
 
   const DSA_TOPICS = [
-    { id: 'ALL', label: 'All Topics', icon: '⚡' },
-    { id: 'Sorting', label: 'Sorting', icon: '🔢' },
-    { id: 'Linked Lists', label: 'Linked Lists', icon: '🔗' },
-    { id: 'Doubly Linked List', label: 'Doubly Linked List', icon: '↔️' },
-    { id: 'Stacks and Queues', label: 'Stacks and Queues', icon: '📚' },
-    { id: 'Trees', label: 'Trees', icon: '🌳' },
-    { id: 'Arrays', label: 'Arrays', icon: '📊' },
-    { id: 'Graphs', label: 'Graphs', icon: '🌐' },
-    { id: 'Dynamic Programming', label: 'Dynamic Programming', icon: '🧩' },
-    { id: 'Recursion', label: 'Recursion & Backtracking', icon: '🔄' },
+    { id: 'ALL', label: 'All Topics' },
+    { id: 'Sorting', label: 'Sorting' },
+    { id: 'Linked Lists', label: 'Linked Lists' },
+    { id: 'Doubly Linked List', label: 'Doubly Linked List' },
+    { id: 'Stacks and Queues', label: 'Stacks and Queues' },
+    { id: 'Trees', label: 'Trees' },
+    { id: 'Arrays', label: 'Arrays' },
+    { id: 'Graphs', label: 'Graphs' },
+    { id: 'Dynamic Programming', label: 'Dynamic Programming' },
+    { id: 'Recursion', label: 'Recursion & Backtracking' },
   ];
 
   const displayedProblems = problems.filter((p) => {

@@ -300,3 +300,47 @@ html[data-theme="day"] .area-count-strong { background-color: #E3F2EB; color: #1
 html[data-theme="day"] .area-count-weak { background-color: #FBE9E7; color: #9B2C2C; border-color: #F0C4BF; }
 html[data-theme="day"] .area-chip-strong { background-color: #E8F3EE; color: #1F5E45; border-color: #B7DCC9; }
 html[data-theme="day"] .area-chip-weak { background-color: #FBEDEB; color: #9B2C2C; border-color: #F0C4BF; }
+
+/* ==========================================================
+   CALM LAYER (both themes). Removes the usual "generated UI" tells
+   without touching markup: flat fills instead of hue gradients, no glow
+   or blur decoration, no looping attention motion, sentence-case labels,
+   restrained weights. Visual only.
+   ========================================================== */
+
+/* Hue gradients become the single start colour (flat) */
+[class*="bg-gradient-to-"] {
+  background-image: linear-gradient(var(--tw-gradient-from, transparent), var(--tw-gradient-from, transparent));
+}
+
+/* Glow blobs, backdrop blur and coloured shadows */
+.blur-3xl, .blur-2xl { display: none; }
+[class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+[class*="shadow-"] { --tw-shadow-color: rgb(0 0 0 / 0.14); }
+
+/* Motion that loops or bounces without explaining anything */
+.animate-ping, .animate-bounce, .animate-pulse { animation: none; }
+[class*="hover:scale-"]:hover, [class*="scale-10"] { transform: none; }
+.transition-all {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+}
+
+/* Type: sentence case, normal tracking, two working weights */
+.uppercase { text-transform: none; }
+.tracking-wider, .tracking-widest, .tracking-wide { letter-spacing: normal; }
+.font-black, .font-extrabold, .font-bold { font-weight: 600; }
+
+/* Visible keyboard focus for everything interactive */
+:where(a, button, input, select, textarea, summary, [role="checkbox"]):focus-visible {
+  outline: 2px solid var(--color-blue-400, #60a5fa);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

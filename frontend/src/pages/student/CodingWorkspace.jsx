@@ -427,7 +427,7 @@ const CodingWorkspace = () => {
                 ? (e) => {
                     e.preventDefault();
                     if (e.clipboardData) e.clipboardData.setData('text/plain', '');
-                    showCopyBlockedWarning('Problem statement copy karna allowed nahi hai!');
+                    showCopyBlockedWarning('Copying the problem statement is not allowed');
                   }
                 : undefined
             }

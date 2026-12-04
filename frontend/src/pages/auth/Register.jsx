@@ -14,7 +14,6 @@ const Register = () => {
     branch: 'Computer Science & Engineering',
     graduation_year: 2026,
     phone: '',
-    role: 'STUDENT',
   });
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
@@ -75,7 +74,7 @@ const Register = () => {
           }
         }
       } else if (err.message) {
-        errorMsg = `Server unreachable: ${err.message}. Make sure the backend server is running.`;
+        errorMsg = 'Cannot reach the server right now. Check your connection and try again in a moment.';
       }
       setError(errorMsg);
     } finally {
@@ -97,13 +96,13 @@ const Register = () => {
             Create Student Profile
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Join the comprehensive campus placement training ecosystem
+            Set up your profile to start practicing for placements
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl">
           {error && (
-            <div className="mb-4 flex items-center gap-2 rounded-xl bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-400">
+            <div role="alert" className="mb-4 flex items-center gap-2 rounded-xl bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-400">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -119,10 +118,12 @@ const Register = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-first_name" className="block text-xs font-semibold text-slate-300 mb-1">
                   First Name
                 </label>
                 <input
+                  id="reg-first_name"
+                  autoComplete="given-name"
                   type="text"
                   required
                   name="first_name"
@@ -133,10 +134,12 @@ const Register = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-last_name" className="block text-xs font-semibold text-slate-300 mb-1">
                   Last Name
                 </label>
                 <input
+                  id="reg-last_name"
+                  autoComplete="family-name"
                   type="text"
                   required
                   name="last_name"
@@ -150,10 +153,12 @@ const Register = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-email" className="block text-xs font-semibold text-slate-300 mb-1">
                   Email Address
                 </label>
                 <input
+                  id="reg-email"
+                  autoComplete="email"
                   type="email"
                   required
                   name="email"
@@ -164,10 +169,12 @@ const Register = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-password" className="block text-xs font-semibold text-slate-300 mb-1">
                   Password (min 6 chars)
                 </label>
                 <input
+                  id="reg-password"
+                  autoComplete="new-password"
                   type="password"
                   required
                   minLength={6}
@@ -181,10 +188,12 @@ const Register = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="reg-college" className="block text-xs font-semibold text-slate-300 mb-1">
                 College / University
               </label>
               <input
+                id="reg-college"
+                autoComplete="organization"
                 type="text"
                 required
                 name="college"
@@ -197,10 +206,11 @@ const Register = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-degree" className="block text-xs font-semibold text-slate-300 mb-1">
                   Degree
                 </label>
                 <input
+                  id="reg-degree"
                   type="text"
                   required
                   name="degree"
@@ -211,10 +221,11 @@ const Register = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-branch" className="block text-xs font-semibold text-slate-300 mb-1">
                   Branch
                 </label>
                 <input
+                  id="reg-branch"
                   type="text"
                   required
                   name="branch"
@@ -225,10 +236,11 @@ const Register = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="reg-graduation_year" className="block text-xs font-semibold text-slate-300 mb-1">
                   Graduation Year
                 </label>
                 <input
+                  id="reg-graduation_year"
                   type="number"
                   required
                   name="graduation_year"

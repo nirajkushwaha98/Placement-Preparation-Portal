@@ -6,6 +6,7 @@ import ReadinessGauge from '../../components/ReadinessGauge';
 import StatCard from '../../components/StatCard';
 import Badge from '../../components/Badge';
 import LoadingSpinner from '../../components/LoadingSpinner';
+import ErrorNotice from '../../components/ErrorNotice';
 import {
   Calculator, Code2, FileText, MessageSquare, Flame,
   TrendingUp, CheckCircle, AlertTriangle, ArrowRight,
@@ -17,6 +18,7 @@ import {
   PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar
 } from 'recharts';
 import { useTheme, getChartColors } from '../../context/ThemeContext';
+import { NextStepCard, DailyGoals, PlacementCountdown } from '../../components/DashboardExtras';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -25,6 +27,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     fetchDashboardData();
@@ -35,8 +38,10 @@ const Dashboard = () => {
       setLoading(true);
       const res = await dashboardService.getSummary();
       setData(res.data);
+      setLoadError(false);
     } catch (err) {
       console.error('Error fetching dashboard summary:', err);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -60,13 +65,24 @@ const Dashboard = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-fade-in">
+      {loadError && (
+        <ErrorNotice
+          title="Could not load your latest scores"
+          message="The numbers below may be out of date or zero because the server did not respond."
+          onRetry={fetchDashboardData}
+        />
+      )}
+
       {/* Welcome Banner */}
       <div className="welcome-banner relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-r from-blue-950/60 via-slate-900 to-indigo-950/60 p-6 shadow-xl backdrop-blur-md">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-bold text-blue-400 uppercase tracking-widest">
-                Welcome back
+                {(() => {
+                  const h = new Date().getHours();
+                  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+                })()}
               </span>
               <span className="flex h-1.5 w-1.5 rounded-full bg-blue-400" />
               <span className="text-xs text-slate-400">
@@ -96,17 +112,8 @@ const Dashboard = () => {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            {/* Completion Percentage Badge */}
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 shadow-lg">
-              <CheckCircle className="h-6 w-6 text-emerald-400" />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-400/80">Completed</p>
-                <p className="text-base font-extrabold text-emerald-400">{readiness_score}%</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400 shadow-lg">
-              <Flame className="h-6 w-6 fill-amber-400 text-amber-400 animate-bounce" />
+            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <Flame className="h-5 w-5 text-amber-400" aria-hidden="true" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-400/80">Streak</p>
                 <p className="text-base font-extrabold">{streak_days} {streak_days === 1 ? 'Day' : 'Days'}</p>
@@ -114,6 +121,13 @@ const Dashboard = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Planning widgets */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <NextStepCard moduleScores={module_scores} />
+        <DailyGoals />
+        <PlacementCountdown />
       </div>
 
       {/* Top Grid: Readiness Gauge + 4 Core Modules */}
@@ -189,7 +203,7 @@ const Dashboard = () => {
             </span>
           </h3>
           {strong_areas.length === 0 ? (
-            <p className="text-xs text-slate-400">Abhi koi strong area nahi hai. Tests dete raho.</p>
+            <p className="text-xs text-slate-400">No strong areas yet. Complete a few tests to see them here.</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {strong_areas.map((area, i) => (
@@ -213,7 +227,7 @@ const Dashboard = () => {
             </span>
           </h3>
           {weak_areas.length === 0 ? (
-            <p className="text-xs text-slate-400">Koi weak area nahi. Badhiya.</p>
+            <p className="text-xs text-slate-400">No weak areas right now.</p>
           ) : (
             <>
               <div className="flex flex-wrap gap-2">
@@ -229,8 +243,8 @@ const Dashboard = () => {
               {weak_areas.length > 5 && (
                 <details className="mt-3 group">
                   <summary className="cursor-pointer text-xs font-semibold text-blue-400 hover:text-blue-300 select-none">
-                    <span className="group-open:hidden">Aur {weak_areas.length - 5} dikhao</span>
-                    <span className="hidden group-open:inline">Kam dikhao</span>
+                    <span className="group-open:hidden">Show {weak_areas.length - 5} more</span>
+                    <span className="hidden group-open:inline">Show fewer</span>
                   </summary>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {weak_areas.slice(5).map((area, i) => (

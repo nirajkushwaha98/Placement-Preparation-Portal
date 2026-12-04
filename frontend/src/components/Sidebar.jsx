@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Calculator, Code2, FileText,
   MessageSquare, User,
   Shield, Users, HelpCircle, Terminal,
-  MessageCircle, FileSpreadsheet, LogOut, Sparkles
+  MessageCircle, FileSpreadsheet, LogOut, Sparkles, Briefcase, BookOpen, CalendarDays
 } from 'lucide-react';
 
 const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
@@ -14,10 +14,13 @@ const Sidebar = ({ isMobileOpen, setIsMobileOpen }) => {
 
   const studentLinks = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Learn', path: '/learn', icon: BookOpen },
+    { name: 'Study Planner', path: '/planner', icon: CalendarDays },
     { name: 'Aptitude Tests', path: '/aptitude', icon: Calculator },
     { name: 'Coding Practice', path: '/coding', icon: Code2 },
     { name: 'Resume Analyzer', path: '/resume', icon: FileText },
     { name: 'Interview Prep', path: '/interview', icon: MessageSquare },
+    { name: 'Application Tracker', path: '/applications', icon: Briefcase },
     { name: 'My Profile', path: '/profile', icon: User },
   ];
 

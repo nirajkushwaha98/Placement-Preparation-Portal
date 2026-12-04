@@ -4,6 +4,7 @@ import { interviewService } from '../../api/services';
 import Badge from '../../components/Badge';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import EmptyState from '../../components/EmptyState';
+import ErrorNotice from '../../components/ErrorNotice';
 import Modal from '../../components/Modal';
 import {
   MessageSquare, UserCheck, Code, Users, FileText,
@@ -23,6 +24,7 @@ const InterviewPrep = () => {
   const [selectedCategory, setSelectedCategory] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   // Model answer modal
   const [activeQuestion, setActiveQuestion] = useState(null);
@@ -54,8 +56,10 @@ const InterviewPrep = () => {
         setSelectedCategory(catList[0].id);
       }
       setHistory(histList);
+      setLoadError(false);
     } catch (err) {
       console.error('Error loading interview data:', err);
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -71,8 +75,10 @@ const InterviewPrep = () => {
         ? res.data
         : (res?.data?.results || []);
       setQuestions(qList);
+      setLoadError(false);
     } catch (err) {
       console.error('Error fetching questions:', err);
+      setLoadError(true);
     }
   };
 
@@ -86,9 +92,19 @@ const InterviewPrep = () => {
       <div>
         <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
           <MessageSquare className="h-6 w-6 text-purple-400" />
-          Interview Preparation & AI Mock Evaluator
+          Interview Preparation
         </h1>
       </div>
+
+      {loadError && (
+        <ErrorNotice
+          title="Could not load interview questions"
+          onRetry={() => {
+            loadCategoriesAndHistory();
+            fetchQuestions();
+          }}
+        />
+      )}
 
       {/* Category Pills */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800">
